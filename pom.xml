@@ -81,6 +81,21 @@
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
             </plugin>
+        <!-- *** NEW: Jetty Maven Plugin *** -->
+        <plugin>
+            <groupId>org.eclipse.jetty</groupId>
+            <artifactId>jetty-maven-plugin</artifactId>
+            <version>11.0.20</version>
+            <configuration>
+                <webApp>
+                    <war>${project.build.directory}/${project.build.finalName}.war</war>
+                </webApp>
+                <httpConnector>
+                    <port>8080</port>
+                </httpConnector>
+                <scanIntervalSeconds>5</scanIntervalSeconds>
+            </configuration>
+        </plugin>
         </plugins>
     </build>
 </project>
